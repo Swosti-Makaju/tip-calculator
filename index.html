@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tip Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+  <h1>Tip Calculator</h1>
+
+  <input type="number" id="bill" placeholder="Bill Amount ($)" min="0">
+  <input type="number" id="people" placeholder="Number of People" min="1">
+  <select id="tip">
+    <option value="0">Select Tip %</option>
+    <option value="5">5%</option>
+    <option value="10">10%</option>
+    <option value="15">15%</option>
+    <option value="20">20%</option>
+    <option value="25">25%</option>
+  </select>
+  <button onclick="calculateTip()">Calculate Tip</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateTip() {
+  const bill = parseFloat(document.getElementById('bill').value);
+  const people = parseInt(document.getElementById('people').value);
+  const tipPercent = parseFloat(document.getElementById('tip').value);
+  const resultBox = document.getElementById('result');
+
+  if (isNaN(bill) || isNaN(people) || tipPercent === 0) {
+    resultBox.innerText = "Please enter all fields correctly!";
+    resultBox.classList.add('show');
+    return;
+  }
+
+  const totalTip = bill * (tipPercent / 100);
+  const tipPerPerson = totalTip / people;
+  const totalPerPerson = (bill + totalTip) / people;
+
+  resultBox.innerHTML = `
+    💸 Total Tip: $${totalTip.toFixed(2)} <br>
+    🧑‍🤝‍🧑 Tip per Person: $${tipPerPerson.toFixed(2)} <br>
+    🏦 Total per Person: $${totalPerPerson.toFixed(2)}
+  `;
+
+  // Animate result box
+  resultBox.classList.remove('show');
+  setTimeout(() => resultBox.classList.add('show'), 50);
+}
+</script>
+
+</body>
+</html>
