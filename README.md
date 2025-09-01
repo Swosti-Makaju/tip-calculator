@@ -1,5 +1,7 @@
 # Tip Calculator 💸
 
+ https://swosti-makaju.github.io/tip-calculator/
+
 A **simple and stylish Tip Calculator** built with HTML, CSS, and JavaScript.  
 Calculate the total tip, tip per person, and total amount per person with an animated result box. Perfect for quick bill splitting at restaurants or cafes!  
 
